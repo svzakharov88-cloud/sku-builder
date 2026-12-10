@@ -5,243 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Конструктор артикулов</title>
   <style>
-    :root {
-      --bg-color: #f7f7f8;
-      --card-bg: #ffffff;
-      --text-main: #1a1a1a;
-      --text-muted: #6e6e73;
-      --border-color: #d2d2d7;
-      --accent: #1a1a1a;
-      --accent-hover: #333333;
-      --success: #2e7d32;
-      --subtle-bg: #f9f9fb;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f7f7f8; color: #1a1a1a;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; padding: 16px;
     }
-
-    .container {
-      background: var(--card-bg);
-      width: 100%;
-      max-width: 480px;
-      padding: 24px 20px;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    .card {
+      background: #fff; width: 100%; max-width: 480px;
+      padding: 24px 20px; border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
     }
-
-    h1 {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 20px;
-      text-align: center;
-      letter-spacing: -0.02em;
+    h1 { font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 20px; }
+    .res-label {
+      display: block; font-size: 12px; font-weight: 600; color: #6e6e73;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;
     }
-
-    .result-box {
-      margin-bottom: 22px;
-    }
-
-    .result-label {
-      display: block;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .result-wrapper {
-      display: flex;
-      gap: 8px;
-    }
-
+    .res-row { display: flex; gap: 8px; margin-bottom: 22px; }
     #sku-output {
-      flex: 1;
-      width: 100%;
-      min-width: 0;
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      padding: 13px 14px;
-      border: 1.5px solid var(--accent);
-      border-radius: 10px;
-      background-color: #fafafa;
-      color: var(--text-main);
-      outline: none;
+      flex: 1; width: 100%; min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 17px; font-weight: 700; letter-spacing: 0.03em;
+      padding: 13px 14px; border: 1.5px solid #1a1a1a; border-radius: 10px;
+      background: #fafafa; color: #1a1a1a; outline: none;
     }
-
     .btn {
-      padding: 13px 18px;
-      background-color: var(--accent);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.1s ease;
-      white-space: nowrap;
-      -webkit-tap-highlight-color: transparent;
+      padding: 13px 18px; background: #1a1a1a; color: #fff; border: none;
+      border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer;
+      white-space: nowrap; -webkit-tap-highlight-color: transparent;
     }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn.copied {
-      background-color: var(--success);
-    }
-
-    .btn-full {
-      width: 100%;
-      margin-top: 20px;
-      font-weight: 600;
-    }
-
+    .btn.copied { background: #2e7d32; }
+    .btn-full { width: 100%; margin-top: 20px; font-weight: 600; }
     @media (max-width: 480px) {
-      .result-wrapper {
-        flex-direction: column;
-      }
-
-      #sku-output {
-        font-size: 16px;
-        text-align: center;
-      }
-
-      .copy-btn {
-        width: 100%;
-      }
+      .res-row { flex-direction: column; }
+      #sku-output { font-size: 16px; text-align: center; }
+      .copy-btn { width: 100%; }
     }
-
-    .form-group {
-      margin-bottom: 16px;
+    .group { margin-bottom: 16px; }
+    label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    select, input[type="text"] {
+      width: 100%; padding: 12px 14px; font-size: 16px;
+      border: 1px solid #d2d2d7; border-radius: 10px;
+      background: #fff; color: #1a1a1a; outline: none;
     }
-
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 500;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-
-    select,
-    input[type="text"] {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 16px;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      background-color: #ffffff;
-      color: var(--text-main);
-      outline: none;
-    }
-
-    select:focus,
-    input[type="text"]:focus {
-      border-color: var(--accent);
-    }
-
+    select:focus, input[type="text"]:focus { border-color: #1a1a1a; }
     select {
-      -webkit-appearance: none;
-      appearance: none;
-      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      background-size: 16px;
-      padding-right: 40px;
+      -webkit-appearance: none; appearance: none; padding-right: 40px;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+      background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
     }
-
-    .pendants-box {
-      display: none;
-      background-color: var(--subtle-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
+    .pendants {
+      display: none; background: #f9f9fb; border: 1px solid #d2d2d7;
+      border-radius: 12px; padding: 14px; margin-bottom: 16px;
     }
-
-    .pendants-box.visible {
-      display: block;
-    }
-
+    .pendants.visible { display: block; }
     .pendants-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      font-size: 12px; font-weight: 600; color: #6e6e73;
+      text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 8px;
     }
-
-    .checkbox-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 4px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 400;
-      margin-bottom: 0;
-      border-bottom: 1px solid #ececef;
-      -webkit-tap-highlight-color: transparent;
+    .cb-item {
+      display: flex; align-items: center; gap: 10px; padding: 8px 4px;
+      font-size: 14px; font-weight: 400; margin: 0; cursor: pointer;
+      border-bottom: 1px solid #ececef; -webkit-tap-highlight-color: transparent;
     }
-
-    .checkbox-item:last-child {
-      border-bottom: none;
-      padding-bottom: 2px;
-    }
-
-    .checkbox-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .cb-item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .cb-item input { width: 18px; height: 18px; accent-color: #1a1a1a; flex-shrink: 0; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
-  <div class="container">
+  <div class="card">
     <h1>Конструктор артикула</h1>
 
-    <div class="result-box">
-      <span class="result-label">Итоговый артикул</span>
-      <div class="result-wrapper">
-        <input type="text" id="sku-output" readonly value="J-RNG-001-S-S">
-        <button type="button" class="btn copy-btn" id="copy-btn">Копировать</button>
-      </div>
+    <span class="res-label">Итоговый артикул</span>
+    <div class="res-row">
+      <input type="text" id="sku-output" readonly value="J-RNG-001-S-S">
+      <button type="button" class="btn copy-btn" id="copy-btn">Копировать</button>
     </div>
 
-    <div class="form-group">
+    <div class="group">
       <label for="section">Раздел</label>
       <select id="section">
         <option value="J">Украшения (jewelry) — J</option>
       </select>
     </div>
 
-    <div class="form-group">
+    <div class="group">
       <label for="category">Вид изделия</label>
       <select id="category">
         <option value="RNG">Кольца (ring) — RNG</option>
@@ -249,55 +99,27 @@
         <option value="ERN">Серьги (earrings) — ERN</option>
         <option value="NCL">Колье (necklace) — NCL</option>
         <option value="CHN">Цепочка (chain) — CHN</option>
-        <option value="PND">Кулон (pendant) — PND</option>
+        <option value="PND">Подвеска (pendant) — PND</option>
       </select>
     </div>
 
-    <div class="pendants-box" id="pendants-box">
+    <div class="pendants" id="pendants-box">
       <div class="pendants-title">Подвески и элементы колье</div>
-
-      <label class="checkbox-item">
-        <input type="checkbox" class="pendant-cb" value="LGP">
-        <span>Большая Золотая подвеска (large gold pendant) — <b>LGP</b></span>
-      </label>
-
-      <label class="checkbox-item">
-        <input type="checkbox" class="pendant-cb" value="LSP">
-        <span>Большая Серебряная подвеска (large silver pendant) — <b>LSP</b></span>
-      </label>
-
-      <label class="checkbox-item">
-        <input type="checkbox" class="pendant-cb" value="GS">
-        <span>Копье Золотое (gold spear) — <b>GS</b></span>
-      </label>
-
-      <label class="checkbox-item">
-        <input type="checkbox" class="pendant-cb" value="SS">
-        <span>Копье Серебряное (silver spear) — <b>SS</b></span>
-      </label>
-
-      <label class="checkbox-item">
-        <input type="checkbox" class="pendant-cb" value="SGP">
-        <span>Маленькая Золотая подвеска — <b>SGP</b></span>
-      </label>
-
-      <label class="checkbox-item">
-        <input type="checkbox" class="pendant-cb" value="SSP">
-        <span>Маленькая Серебряная подвеска — <b>SSP</b></span>
-      </label>
-
-      <label class="checkbox-item">
-        <input type="checkbox" class="pendant-cb" value="PEB">
-        <span>Подвеска 11 косточек (pendant eleven bones) — <b>PEB</b></span>
-      </label>
+      <label class="cb-item"><input type="checkbox" class="p-cb" value="LGP"><span>Большая Золотая подвеска (large gold pendant) — <b>LGP</b></span></label>
+      <label class="cb-item"><input type="checkbox" class="p-cb" value="LSP"><span>Большая Серебряная подвеска (large silver pendant) — <b>LSP</b></span></label>
+      <label class="cb-item"><input type="checkbox" class="p-cb" value="GS"><span>Копье Золотое (gold spear) — <b>GS</b></span></label>
+      <label class="cb-item"><input type="checkbox" class="p-cb" value="SS"><span>Копье Серебряное (silver spear) — <b>SS</b></span></label>
+      <label class="cb-item"><input type="checkbox" class="p-cb" value="SGP"><span>Маленькая Золотая подвеска (small gold pendent) — <b>SGP</b></span></label>
+      <label class="cb-item"><input type="checkbox" class="p-cb" value="SSP"><span>Маленькая Серебряная подвеска (small silver pendant) — <b>SSP</b></span></label>
+      <label class="cb-item"><input type="checkbox" class="p-cb" value="PEB"><span>Подвеска 11 косточек (pendant eleven bones) — <b>PEB</b></span></label>
     </div>
 
-    <div class="form-group">
+    <div class="group" id="serial-group">
       <label for="serial">Порядковый номер изделия</label>
       <input type="text" id="serial" placeholder="Например: 001" value="001" autocomplete="off">
     </div>
 
-    <div class="form-group">
+    <div class="group">
       <label for="material">Материал</label>
       <select id="material">
         <option value="S">Серебро (silver) — S</option>
@@ -305,7 +127,7 @@
       </select>
     </div>
 
-    <div class="form-group" id="color-group">
+    <div class="group" id="color-group">
       <label for="color">Цвет</label>
       <select id="color">
         <option value="S">Серебро (silver) — S</option>
@@ -314,115 +136,69 @@
       </select>
     </div>
 
-    <button type="button" class="btn btn-full" id="generate-btn">Сформировать артикул</button>
+    <button type="button" class="btn btn-full" id="gen-btn">Сформировать артикул</button>
   </div>
+
   <script>
-    const sectionEl = document.getElementById('section');
-    const categoryEl = document.getElementById('category');
-    const pendantsBox = document.getElementById('pendants-box');
-    const pendantCheckboxes = document.querySelectorAll('.pendant-cb');
-    const serialEl = document.getElementById('serial');
-    const materialEl = document.getElementById('material');
-    const colorGroup = document.getElementById('color-group');
-    const colorEl = document.getElementById('color');
-    const outputEl = document.getElementById('sku-output');
-    const copyBtn = document.getElementById('copy-btn');
-    const generateBtn = document.getElementById('generate-btn');
+    const $ = id => document.getElementById(id);
+    const sectionEl = $('section'), categoryEl = $('category'), pendantsBox = $('pendants-box');
+    const cbs = document.querySelectorAll('.p-cb'), serialGroup = $('serial-group'), serialEl = $('serial');
+    const materialEl = $('material'), colorGroup = $('color-group'), colorEl = $('color');
+    const outputEl = $('sku-output'), copyBtn = $('copy-btn');
 
-    function handleCategoryVisibility() {
-      const isNecklace = categoryEl.value === 'NCL';
-
-      if (isNecklace) {
-        pendantsBox.classList.add('visible');
-        colorGroup.classList.add('hidden');
-        colorEl.value = 'M';
-      } else {
-        pendantsBox.classList.remove('visible');
-        colorGroup.classList.remove('hidden');
-        pendantCheckboxes.forEach(cb => cb.checked = false);
-      }
+    function syncVisibility() {
+      const isNCL = categoryEl.value === 'NCL';
+      pendantsBox.classList.toggle('visible', isNCL);
+      serialGroup.classList.toggle('hidden', isNCL);
+      colorGroup.classList.toggle('hidden', isNCL);
+      if (isNCL) colorEl.value = 'M';
+      else cbs.forEach(cb => cb.checked = false);
     }
 
     function updateSKU() {
-      const section = sectionEl.value;
-      const category = categoryEl.value;
-      const serial = serialEl.value.trim().toUpperCase() || '000';
-      const material = materialEl.value;
+      const isNCL = categoryEl.value === 'NCL';
+      const parts = [sectionEl.value, categoryEl.value];
 
-      const isNecklace = category === 'NCL';
-      const color = isNecklace ? 'M' : colorEl.value;
-
-      const selectedPendants = Array.from(pendantCheckboxes)
-        .filter(cb => cb.checked)
-        .map(cb => cb.value);
-
-      const parts = [section, category];
-
-      if (isNecklace && selectedPendants.length > 0) {
-        parts.push(selectedPendants.join('.'));
+      if (isNCL) {
+        const picked = Array.from(cbs).filter(c => c.checked).map(c => c.value);
+        if (picked.length) parts.push(picked.join('.'));
+      } else {
+        parts.push(serialEl.value.trim().toUpperCase() || '000');
       }
 
-      parts.push(serial, material, color);
-
+      parts.push(materialEl.value, isNCL ? 'M' : colorEl.value);
       outputEl.value = parts.join('-');
     }
 
-    categoryEl.addEventListener('change', () => {
-      handleCategoryVisibility();
-      updateSKU();
-    });
-
-    [sectionEl, materialEl, colorEl].forEach(el => {
-      el.addEventListener('change', updateSKU);
-      el.addEventListener('input', updateSKU);
-    });
-
-    pendantCheckboxes.forEach(cb => {
-      cb.addEventListener('change', updateSKU);
-    });
-
+    categoryEl.addEventListener('change', () => { syncVisibility(); updateSKU(); });
+    [sectionEl, materialEl, colorEl, ...cbs].forEach(el => el.addEventListener('change', updateSKU));
     serialEl.addEventListener('input', updateSKU);
-    generateBtn.addEventListener('click', updateSKU);
-
-    function showCopiedState() {
-      const originalText = copyBtn.textContent;
-      copyBtn.textContent = 'Скопировано!';
-      copyBtn.classList.add('copied');
-
-      setTimeout(() => {
-        copyBtn.textContent = originalText;
-        copyBtn.classList.remove('copied');
-      }, 1500);
-    }
+    $('gen-btn').addEventListener('click', updateSKU);
 
     copyBtn.addEventListener('click', () => {
       updateSKU();
+      const done = () => {
+        copyBtn.textContent = 'Скопировано!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => { copyBtn.textContent = 'Копировать'; copyBtn.classList.remove('copied'); }, 1500);
+      };
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(outputEl.value)
-          .then(showCopiedState)
-          .catch(fallbackCopy);
-      } else {
-        fallbackCopy();
+        navigator.clipboard.writeText(outputEl.value).then(done).catch(fallback);
+      } else fallback();
+
+      function fallback() {
+        outputEl.removeAttribute('readonly');
+        outputEl.select();
+        outputEl.setSelectionRange(0, 99999);
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        outputEl.setAttribute('readonly', 'true');
+        window.getSelection().removeAllRanges();
       }
     });
 
-    function fallbackCopy() {
-      outputEl.removeAttribute('readonly');
-      outputEl.select();
-      outputEl.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        showCopiedState();
-      } catch (err) {
-        alert('Выделите и скопируйте артикул вручную');
-      }
-      outputEl.setAttribute('readonly', 'true');
-      window.getSelection().removeAllRanges();
-    }
-
-    handleCategoryVisibility();
+    syncVisibility();
     updateSKU();
   </script>
-
 </body>
 </html>
+
