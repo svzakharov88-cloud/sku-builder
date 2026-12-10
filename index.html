@@ -30,14 +30,14 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px;
+      padding: 16px;
     }
 
     .container {
       background: var(--card-bg);
       width: 100%;
       max-width: 460px;
-      padding: 32px;
+      padding: 24px 20px;
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
     }
@@ -45,14 +45,13 @@
     h1 {
       font-size: 20px;
       font-weight: 600;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       text-align: center;
       letter-spacing: -0.02em;
     }
 
-    /* Блок итогового артикула */
     .result-box {
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .result-label {
@@ -72,11 +71,13 @@
 
     #sku-output {
       flex: 1;
+      width: 100%;
+      min-width: 0;
       font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
       font-size: 18px;
       font-weight: 700;
-      letter-spacing: 0.05em;
-      padding: 14px 16px;
+      letter-spacing: 0.03em;
+      padding: 13px 14px;
       border: 1.5px solid var(--accent);
       border-radius: 10px;
       background-color: #fafafa;
@@ -84,38 +85,52 @@
       outline: none;
     }
 
-    .copy-btn {
-      padding: 0 18px;
+    .btn {
+      padding: 13px 18px;
       background-color: var(--accent);
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 500;
       cursor: pointer;
       transition: background-color 0.2s ease, transform 0.1s ease;
       white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .copy-btn:hover {
-      background-color: var(--accent-hover);
+    .btn:active {
+      transform: scale(0.98);
     }
 
-    .copy-btn:active {
-      transform: scale(0.97);
-    }
-
-    .copy-btn.copied {
+    .btn.copied {
       background-color: var(--success);
     }
 
-    /* Поля формы */
-    .form-group {
-      margin-bottom: 18px;
+    .btn-full {
+      width: 100%;
+      margin-top: 20px;
+      font-weight: 600;
     }
 
-    .form-group:last-child {
-      margin-bottom: 0;
+    /* Адаптация под экраны смартфонов (включая iPhone 16) */
+    @media (max-width: 480px) {
+      .result-wrapper {
+        flex-direction: column;
+      }
+
+      #sku-output {
+        font-size: 17px;
+        text-align: center;
+      }
+
+      .copy-btn {
+        width: 100%;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
     }
 
     label {
@@ -130,13 +145,12 @@
     input[type="text"] {
       width: 100%;
       padding: 12px 14px;
-      font-size: 15px;
+      font-size: 16px;
       border: 1px solid var(--border-color);
       border-radius: 10px;
       background-color: #ffffff;
       color: var(--text-main);
       outline: none;
-      transition: border-color 0.2s ease;
     }
 
     select:focus,
@@ -144,15 +158,14 @@
       border-color: var(--accent);
     }
 
-    /* Кастомная стрелка для select */
     select {
+      -webkit-appearance: none;
       appearance: none;
       background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
       background-repeat: no-repeat;
       background-position: right 14px center;
       background-size: 16px;
       padding-right: 40px;
-      cursor: pointer;
     }
   </style>
 </head>
@@ -161,16 +174,14 @@
   <div class="container">
     <h1>Конструктор артикула</h1>
 
-    <!-- Итоговое поле -->
     <div class="result-box">
       <span class="result-label">Итоговый артикул</span>
       <div class="result-wrapper">
         <input type="text" id="sku-output" readonly value="J-RNG-001-S-S">
-        <button type="button" class="copy-btn" id="copy-btn">Копировать</button>
+        <button type="button" class="btn copy-btn" id="copy-btn">Копировать</button>
       </div>
     </div>
 
-    <!-- Выпадающие списки и ручной ввод -->
     <div class="form-group">
       <label for="section">Раздел</label>
       <select id="section">
@@ -211,6 +222,8 @@
         <option value="M">Многоцветный (multicoloured) — M</option>
       </select>
     </div>
+
+    <button type="button" class="btn btn-full" id="generate-btn">Сформировать артикул</button>
   </div>
 
   <script>
@@ -221,6 +234,7 @@
     const colorEl = document.getElementById('color');
     const outputEl = document.getElementById('sku-output');
     const copyBtn = document.getElementById('copy-btn');
+    const generateBtn = document.getElementById('generate-btn');
 
     function updateSKU() {
       const section = sectionEl.value;
@@ -234,9 +248,11 @@
 
     [sectionEl, categoryEl, materialEl, colorEl].forEach(el => {
       el.addEventListener('change', updateSKU);
+      el.addEventListener('input', updateSKU);
     });
 
     serialEl.addEventListener('input', updateSKU);
+    generateBtn.addEventListener('click', updateSKU);
 
     function showCopiedState() {
       const originalText = copyBtn.textContent;
@@ -250,7 +266,7 @@
     }
 
     copyBtn.addEventListener('click', () => {
-      // Основной способ
+      updateSKU();
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(outputEl.value)
           .then(showCopiedState)
@@ -260,16 +276,17 @@
       }
     });
 
-    // Резервный способ для локальных файлов в iOS Safari
     function fallbackCopy() {
+      outputEl.removeAttribute('readonly');
       outputEl.select();
       outputEl.setSelectionRange(0, 99999);
       try {
         document.execCommand('copy');
         showCopiedState();
       } catch (err) {
-        alert('Не удалось скопировать автоматически. Выделите артикул вручную.');
+        alert('Выделите и скопируйте артикул вручную');
       }
+      outputEl.setAttribute('readonly', 'true');
       window.getSelection().removeAllRanges();
     }
 
